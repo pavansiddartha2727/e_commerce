@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Xiaomi</title>
+<link rel="stylesheet" href="style.css">
+<script src="cart.js" defer></script>
+</head>
+<body>
+<h1>Xiaomi</h1>
+<div class="products">
+  <div class="product-card">
+    <img src="https://m.media-amazon.com/images/I/71pT12bFv8L._SL1500_.jpg">
+    <h3>Mi 12X</h3>
+    <p>₹39,999</p>
+    <div class="btns">
+      <button class="add-cart" onclick="addToCart('Mi 12X',39999,this.previousElementSibling.src)">Add to Cart</button>
+      <button class="buy" onclick="buyNow('Mi 12X',39999,this.previousElementSibling.src)">Buy Now</button>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="https://m.media-amazon.com/images/I/71K6GfLtD3L._SL1500_.jpg">
+    <h3>Redmi Note 12</h3>
+    <p>₹15,999</p>
+    <div class="btns">
+      <button class="add-cart" onclick="addToCart('Redmi Note 12',15999,this.previousElementSibling.src)">Add to Cart</button>
+      <button class="buy" onclick="buyNow('Redmi Note 12',15999,this.previousElementSibling.src)">Buy Now</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

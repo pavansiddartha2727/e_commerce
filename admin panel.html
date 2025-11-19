@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - Mobile Store</title>
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Arial', sans-serif; background: #f0f2f5; }
+    
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #007bff, #00c6ff);
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Container layout */
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    /* Card style */
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+    }
+
+    h2 { margin-bottom: 15px; color: #007bff; }
+
+    input {
+      display: block;
+      width: 95%;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+
+    button.add { background: #28a745; color: #fff; }
+    button.add:hover { background: #218838; }
+
+    button.delete { background: #dc3545; color: #fff; }
+    button.delete:hover { background: #c82333; }
+
+    ul { list-style: none; padding: 0; }
+    li {
+      margin: 10px 0;
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      font-size: 16px;
+    }
+
+    @media(max-width: 768px) {
+      .container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <i class="fas fa-cogs"></i> Admin Panel - Mobile Store
+</header>
+
+<div class="container">
+  <!-- Add Product -->
+  <div class="card">
+    <h2><i class="fas fa-plus-circle"></i> Add Product</h2>
+    <input type="text" id="productName" placeholder="Product Name">
+    <input type="number" id="productPrice" placeholder="Price">
+    <button class="add" onclick="addProduct()"><i class="fas fa-plus"></i> Add Product</button>
+  </div>
+
+  <!-- View Products -->
+  <div class="card">
+    <h2><i class="fas fa-boxes"></i> Products</h2>
+    <ul id="productList"></ul>
+  </div>
+
+  <!-- View Orders -->
+  <div class="card">
+    <h2><i class="fas fa-shopping-cart"></i> Orders</h2>
+    <ul id="orderList"></ul>
+  </div>
+</div>
+
+<script>
+  // Preloaded products
+  let products = JSON.parse(localStorage.getItem('products')) || [
+    { name: "iPhone 15", price: 999 },
+    { name: "Samsung Galaxy S23", price: 899 },
+    { name: "OnePlus 11", price: 699 },
+    { name: "Xiaomi 13 Pro", price: 649 },
+    { name: "Google Pixel 8", price: 799 },
+    { name: "Realme GT 3", price: 499 },
+    { name: "Vivo X90", price: 599 },
+    { name: "Oppo Find X6", price: 729 },
+    { name: "Motorola Edge 40", price: 549 },
+    { name: "Samsung Galaxy Z Fold5", price: 1799 }
+  ];
+
+  let orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+  // Save preloaded products only if localStorage is empty
+  if(!localStorage.getItem('products')) {
+    localStorage.setItem('products', JSON.stringify(products));
+  }
+
+  function renderProducts() {
+    const list = document.getElementById('productList');
+    list.innerHTML = '';
+    products.forEach((p, index) => {
+      const li = document.createElement('li');
+      li.innerHTML = `${index + 1}. ${p.name} - $${p.price} <button class="delete" onclick="deleteProduct(${index})"><i class="fas fa-trash"></i></button>`;
+      list.appendChild(li);
+    });
+  }
+
+  function renderOrders() {
+    const list = document.getElementById('orderList');
+    list.innerHTML = '';
+    if(orders.length === 0) list.innerHTML = '<li>No orders yet</li>';
+    orders.forEach((o, index) => {
+      const li = document.createElement('li');
+      li.textContent = `Order #${index + 1} - ${o.name} - $${o.price}`;
+      list.appendChild(li);
+    });
+  }
+
+  function addProduct() {
+    const name = document.getElementById('productName').value;
+    const price = document.getElementById('productPrice').value;
+    if(!name || !price) { alert("Fill all fields"); return; }
+
+    products.push({name, price});
+    localStorage.setItem('products', JSON.stringify(products));
+    renderProducts();
+
+    document.getElementById('productName').value = '';
+    document.getElementById('productPrice').value = '';
+  }
+
+  function deleteProduct(index) {
+    products.splice(index, 1);
+    localStorage.setItem('products', JSON.stringify(products));
+    renderProducts();
+  }
+
+  renderProducts();
+  renderOrders();
+</script>
+
+</body>
+</html>

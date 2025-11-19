@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tecno</title>
+<link rel="stylesheet" href="style.css">
+<script src="cart.js" defer></script>
+</head>
+<body>
+<h1>Tecno</h1>
+<div class="products">
+  <div class="product-card">
+    <img src="https://m.media-amazon.com/images/I/71SOVF+aR3L._SL1500_.jpg">
+    <h3>Tecno Camon 20</h3>
+    <p>₹15,999</p>
+    <div class="btns">
+      <button class="add-cart" onclick="addToCart('Tecno Camon 20',15999,this.previousElementSibling.src)">Add to Cart</button>
+      <button class="buy" onclick="buyNow('Tecno Camon 20',15999,this.previousElementSibling.src)">Buy Now</button>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="https://m.media-amazon.com/images/I/71NRr76yYFL._SL1500_.jpg">
+    <h3>Tecno Spark 10</h3>
+    <p>₹10,999</p>
+    <div class="btns">
+      <button class="add-cart" onclick="addToCart('Tecno Spark 10',10999,this.previousElementSibling.src)">Add to Cart</button>
+      <button class="buy" onclick="buyNow('Tecno Spark 10',10999,this.previousElementSibling.src)">Buy Now</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

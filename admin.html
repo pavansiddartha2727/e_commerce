@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  <style>
+    body { font-family: Arial; background: #f4f4f4; margin: 0; padding: 0; }
+    header { background: #007bff; color: #fff; padding: 20px; text-align: center; }
+    .container { display: flex; gap: 20px; padding: 20px; }
+    .section { background: #fff; padding: 20px; border-radius: 8px; flex: 1; }
+    input { display: block; width: 90%; margin: 10px 0; padding: 10px; border-radius: 5px; border: 1px solid #ccc; }
+    button { padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; margin-top: 5px; }
+    button.add { background: #28a745; color: #fff; }
+    button.delete { background: #dc3545; color: #fff; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 10px 0; display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Panel - Mobile Store</h1>
+  </header>
+
+  <div class="container">
+    <!-- Add Product -->
+    <div class="section">
+      <h2>Add Product</h2>
+      <input type="text" id="productName" placeholder="Product Name">
+      <input type="number" id="productPrice" placeholder="Price">
+      <button class="add" onclick="addProduct()">Add Product</button>
+    </div>
+
+    <!-- View Products -->
+    <div class="section">
+      <h2>Products</h2>
+      <ul id="productList"></ul>
+    </div>
+
+    <!-- View Orders -->
+    <div class="section">
+      <h2>Orders</h2>
+      <ul id="orderList"></ul>
+    </div>
+  </div>
+
+  <script>
+    // Load products and orders
+    let products = JSON.parse(localStorage.getItem('products')) || [];
+    let orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+    function renderProducts() {
+      const list = document.getElementById('productList');
+      list.innerHTML = '';
+      products.forEach((p, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `${p.name} - $${p.price} <button class="delete" onclick="deleteProduct(${index})">Delete</button>`;
+        list.appendChild(li);
+      });
+    }
+
+    function renderOrders() {
+      const list = document.getElementById('orderList');
+      list.innerHTML = '';
+      if(orders.length === 0) list.innerHTML = '<li>No orders yet</li>';
+      orders.forEach((o, index) => {
+        const li = document.createElement('li');
+        li.textContent = `Order #${index + 1} - ${o.name} - $${o.price}`;
+        list.appendChild(li);
+      });
+    }
+
+    function addProduct() {
+      const name = document.getElementById('productName').value;
+      const price = document.getElementById('productPrice').value;
+      if(!name || !price) { alert("Fill all fields"); return; }
+
+      products.push({name, price});
+      localStorage.setItem('products', JSON.stringify(products));
+      renderProducts();
+
+      document.getElementById('productName').value = '';
+      document.getElementById('productPrice').value = '';
+    }
+
+    function deleteProduct(index) {
+      products.splice(index, 1);
+      localStorage.setItem('products', JSON.stringify(products));
+      renderProducts();
+    }
+
+    renderProducts();
+    renderOrders();
+  </script>
+</body>
+</html>

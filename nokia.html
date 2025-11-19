@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Nokia</title>
+<link rel="stylesheet" href="style.css">
+<script src="cart.js" defer></script>
+</head>
+<body>
+<h1>Nokia</h1>
+<div class="products">
+  <div class="product-card">
+    <img src="https://m.media-amazon.com/images/I/71nRbO5FwlL._SL1500_.jpg">
+    <h3>Nokia X30</h3>
+    <p>₹29,999</p>
+    <div class="btns">
+      <button class="add-cart" onclick="addToCart('Nokia X30',29999,this.previousElementSibling.src)">Add to Cart</button>
+      <button class="buy" onclick="buyNow('Nokia X30',29999,this.previousElementSibling.src)">Buy Now</button>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="https://m.media-amazon.com/images/I/71sDItOEcJL._SL1500_.jpg">
+    <h3>Nokia G60</h3>
+    <p>₹17,999</p>
+    <div class="btns">
+      <button class="add-cart" onclick="addToCart('Nokia G60',17999,this.previousElementSibling.src)">Add to Cart</button>
+      <button class="buy" onclick="buyNow('Nokia G60',17999,this.previousElementSibling.src)">Buy Now</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
